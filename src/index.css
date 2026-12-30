@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-navy-deep: #061121;
+  --color-navy-base: #09172b;
+  --color-navy-card: #0a1a30;
+  --color-navy-elevated: #0d1f38;
+  --color-navy-border: #172d4a;
+  --color-navy-border-strong: #1c3556;
+  --color-gold: #e7c77f;
+  --color-gold-hover: #f1d89b;
+  --color-ink-primary: #f8fafc;
+  --color-ink-secondary: #b4c5dc;
+  --color-ink-muted: #9db2cb;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #061121;
+    color: #f8fafc;
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* Subtle custom scrollbars matching ICA navy palette */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #061121;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1c3556;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2a4973;
+}
+
+/* Real-time classroom reactions & Zoom-style effect animations */
+@keyframes ica-reaction-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.65);
+  }
+  14% {
+    opacity: 1;
+    transform: translate3d(0, -18px, 0) scale(1.06);
+  }
+  26% {
+    transform: translate3d(0, -48px, 0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(0, -185px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -245px, 0) scale(0.92);
+  }
+}
+
+@keyframes ica-effect-balloon {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12vh, 0) scale(0.75) rotate(-6deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  38% {
+    transform: translate3d(-24px, -32vh, 0) scale(1.05) rotate(6deg);
+  }
+  68% {
+    transform: translate3d(22px, -68vh, 0) scale(1.08) rotate(-5deg);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-12px, -108vh, 0) scale(0.98) rotate(4deg);
+  }
+}
+
+@keyframes ica-effect-rocket {
+  0% {
+    opacity: 0;
+    transform: translate3d(-18vw, 18vh, 0) scale(0.7) rotate(-8deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translate3d(-6vw, -6vh, 0) scale(1.05) rotate(-4deg);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(38vw, -108vh, 0) scale(1.18) rotate(6deg);
+  }
+}
+
+@keyframes ica-effect-rise-sway {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10vh, 0) scale(0.55);
+  }
+  16% {
+    opacity: 1;
+    transform: translate3d(-14px, -12vh, 0) scale(1.15);
+  }
+  45% {
+    transform: translate3d(18px, -44vh, 0) scale(1.02);
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(-14px, -74vh, 0) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(10px, -102vh, 0) scale(0.9);
+  }
+}
+
+@keyframes ica-effect-confetti {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(26px, 46vh, 0) rotate(320deg);
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-24px, 104vh, 0) rotate(680deg);
+  }
+}
+
+@keyframes ica-effect-banner {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 14px, 0) scale(0.94);
+  }
+  14% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -10px, 0) scale(0.96);
+  }
+}
+
+.animate-ica-reaction-float {
+  animation: ica-reaction-float 3.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ica-effect-balloon {
+  animation: ica-effect-balloon 3.8s ease-in-out forwards;
+}
+
+.animate-ica-effect-rocket {
+  animation: ica-effect-rocket 2.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.animate-ica-effect-rise-sway {
+  animation: ica-effect-rise-sway 3.4s ease-out forwards;
+}
+
+.animate-ica-effect-confetti {
+  animation: ica-effect-confetti 3.4s linear forwards;
+}
+
+.animate-ica-effect-banner {
+  animation: ica-effect-banner 3.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+

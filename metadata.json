@@ -1,0 +1,11 @@
+{
+  "name": "Aula Virtual ICA",
+  "description": "Plataforma de aulas virtuales y videollamadas en vivo para la academia Idiomas con Alex.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
