@@ -19,6 +19,7 @@ import {
   ICA_PLATFORM_LINKS,
 } from '../utils/classroomHelpers';
 import { IcaLogo } from './IcaLogo';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface LandingViewProps {
   initialRoomCode: string;
@@ -322,6 +323,10 @@ export function LandingView({ initialRoomCode, notice, onEnterPreJoin }: Landing
                     Recomendada para conversar con naturalidad, nunca obligatoria.
                   </p>
                 </div>
+              </div>
+
+              <div className="pt-1">
+                <PWAInstallButton />
               </div>
 
               {/* Mobile external links */}

@@ -1222,10 +1222,18 @@ async function startServer(): Promise<void> {
   if (isProd) {
     const distDir = path.resolve(__dirname, 'dist');
     const publicAssetsDir = path.resolve(__dirname, 'public');
+    const setPwaHeaders = (res: express.Response, filePath: string) => {
+      if (filePath.endsWith('.webmanifest')) {
+        res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-cache');
+      } else if (filePath.endsWith('sw.js') || filePath.endsWith('registerSW.js')) {
+        res.setHeader('Cache-Control', 'no-cache');
+      }
+    };
+    app.use(express.static(distDir, { setHeaders: setPwaHeaders }));
     if (fs.existsSync(publicAssetsDir)) {
-      app.use(express.static(publicAssetsDir));
+      app.use(express.static(publicAssetsDir, { setHeaders: setPwaHeaders }));
     }
-    app.use(express.static(distDir));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
     });
